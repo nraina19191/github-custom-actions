@@ -10,9 +10,12 @@ jobs:
       - name: Get code
         uses: actions/checkout@v3
       - name: Get Cache deps using custom actions
+        id: cacheuse
         uses: ./.github/actions/cached-deps
         with:
           caching: false
+      - name: Output cache
+        run: echo 'Cache used from custom action - ${{ steps.cacheuse.outputs.used-cache }}'
       - name: Lint code
         run: npm run lint
   test:
